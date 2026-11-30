@@ -33,7 +33,7 @@ export async function show (req, res) {
         },
         include:{
             category: true,
-            categorY: {
+            category: {
                 select: {
                     id: true,
                     name: true,
@@ -72,8 +72,10 @@ export async function store (req, res) {
         rating,
         categoryId,
     },
-    select: {
-        id: true,
+    include: {
+        select: {
+            id: true,
+        }
     }
    })
    res.status(201).json(newVideogame)
