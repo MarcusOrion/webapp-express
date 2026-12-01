@@ -11,21 +11,23 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
 // MODELS
 model Videogame {
-  id Int @id @default(autoincrement())
-  title String @unique
-  description String @db.Text
-  rating Decimal @db.Decimal(3,1)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  category Category  @relation(fields: [categoryId], references: [id])
-  categoryId Int
+  id          Int      @id @default(autoincrement())
+  title       String   @unique
+  description String   @db.Text
+  rating      Decimal  @db.Decimal(3, 1)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  category    Category @relation(fields: [categoryId], references: [id])
+  categoryId  Int
 }
+
 model Category {
-  id Int @id @default(autoincrement())
-  name String @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id         Int         @id @default(autoincrement())
+  name       String      @unique
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
   videogames Videogame[]
 }
