@@ -1,17 +1,17 @@
-import express from 'express'
-import prisma from '../libs/prismaClient.js'
+import express from "express";
+import prisma from "../libs/prismaClient.js";
 
-const router = express.Router()
+const router = express.Router();
 
 // INDEX
-router.get("/", async (req, res) => { 
-    const categories = await prisma.category.findMany({
-        select: {
-            id: true,
-            name: true
-        }
-    })
-    res.json(categories)
-})
+router.get("/", async (req, res) => {
+  const categories = await prisma.category.findMany({
+    select: {
+      id: true,
+      name: true,
+    },
+  });
+  res.json(categories);
+});
 
 export default router;
