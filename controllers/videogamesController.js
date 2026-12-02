@@ -17,7 +17,10 @@ export async function index (req, res) {
         title: true,
         rating: true,
             },
-    take: limit ? Number(limit): undefined
+    take: limit ? Number(limit): undefined,
+    orderBy: {
+        title: 'desc',
+    }
     });
     res.json(videogames);
 }
