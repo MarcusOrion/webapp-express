@@ -15,19 +15,24 @@ datasource db {
 // MODELS
 model Videogame {
   id          Int      @id @default(autoincrement())
-  title       String   @unique
+  title       String   @unique(map: "Videogame_title_key")
   description String   @db.Text
   rating      Decimal  @db.Decimal(3, 1)
+  image       String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  category    Category @relation(fields: [categoryId], references: [id])
+  category    Category @relation(fields: [categoryId], references: [id], map: "Videogame_categoryId_fkey")
   categoryId  Int
+
+  @@map("videogame")
 }
 
 model Category {
   id         Int         @id @default(autoincrement())
-  name       String      @unique
+  name       String      @unique(map: "Category_name_key")
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
   videogames Videogame[]
+
+  @@map("category")
 }
