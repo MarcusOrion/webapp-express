@@ -8,4 +8,9 @@ const storage = multer.diskStorage({
     cb(null, uniqueName);
   },
 });
-// Definizione del middleware upload
+// Definizione del middleware upload (verrà inserito tra le routes)
+const upload = multer({
+  storage,
+});
+
+export default upload;
