@@ -52,6 +52,7 @@ export async function show(req, res) {
 }
 export async function store(req, res) {
   const { title, description, rating, categoryId } = req.body;
+  const image = req.file ? `uploads/$${req.file.filename}` : null;
   // Validazione campi obbligatori
   if (!isStringValid(title)) {
     return sendError(res, 400, "Title data is required");
@@ -74,7 +75,8 @@ export async function store(req, res) {
       title,
       description,
       rating,
-      categoryId,
+      categoryId: Number(category),
+      image,
     },
     select: {
       id: true,
@@ -85,6 +87,7 @@ export async function store(req, res) {
 export async function update(req, res) {
   const id = Number(req.params.id);
   const { title, description, rating, categoryId } = req.body;
+  const image = req.file ? `uploads/$${req.file.filename}` : undefined;
   // Validazione dei campi obbligatori
   if (!Number.isInteger(id)) {
     return sendError(res, 400, "Invalid videogame id");
@@ -92,7 +95,7 @@ export async function update(req, res) {
   //
   const videogame = await prisma.videogame.findUnique({
     where: {
-      id,
+      id: Number(categoryId),
     },
   });
   if (videogame === null) {
@@ -117,7 +120,8 @@ export async function update(req, res) {
       title,
       description,
       rating,
-      categoryId,
+      categoryId: categoryId ? Number(categoryId) : undefined,
+      image,
     },
   });
   res.json(updateVideogame);
