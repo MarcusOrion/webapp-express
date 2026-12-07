@@ -21,18 +21,14 @@ model Videogame {
   image       String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  category    Category @relation(fields: [categoryId], references: [id], map: "Videogame_categoryId_fkey")
+  category    Category @relation(fields: [categoryId], references: [id])
   categoryId  Int
-
-  @@map("videogame")
 }
 
 model Category {
   id         Int         @id @default(autoincrement())
-  name       String      @unique(map: "Category_name_key")
+  name       String      @unique
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
   videogames Videogame[]
-
-  @@map("category")
 }

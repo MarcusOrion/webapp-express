@@ -8,7 +8,9 @@ import notFound from "./middlewares/notFound.js";
 const app = express();
 // Definizione della port
 const port = process.env.APP_PORT || 3000;
-// Middleware di setup
+// Middleware per avere accesso al server in modo pubbblico
+app.use(express.static("public"));
+// Middleware per la gestione del JSON nel body
 app.use(express.json());
 //Middleware CORS
 app.use(
