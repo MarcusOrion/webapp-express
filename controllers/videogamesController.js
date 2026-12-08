@@ -1,5 +1,5 @@
 import prisma from "../libs/prismaClient.js";
-
+import fs from "fs";
 // Utilities
 // - Permette di centralizzare lo stato di res, status e messaggio di errore nelle CRUD
 const sendError = (res, status, message) =>
@@ -145,5 +145,9 @@ export async function destroy(req, res) {
       id: id,
     },
   });
+  // Rimozione dell'immagine allegata
+  if (videogame.image) {
+    await fs.unlink(path.join(process.cwd(), "public", videogame.image));
+  }
   res.sendStatus(204);
 }
