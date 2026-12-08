@@ -17,6 +17,7 @@ export async function index(req, res) {
       id: true,
       title: true,
       rating: true,
+      image: true,
     },
     take: limit ? Number(limit) : undefined,
     orderBy: {
