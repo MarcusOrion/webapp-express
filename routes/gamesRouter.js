@@ -7,11 +7,11 @@ import {
   store,
   update,
 } from "../controllers/videogamesController.js";
-import { checkJwt, isOwner } from "../middlewares/auth.js";
+import { checkJwt, isOwner, optionalJwt } from "../middlewares/auth.js";
 
 const router = express.Router();
 // INDEX - Lista dei giochi (READ)
-router.get("/", index);
+router.get("/", optionalJwt, index);
 // SHOW - Dettaglio di un videogioco specifico (READ)
 router.get("/:id", show);
 // STORE - Creazione di un nuovo elemento (CREATE)
