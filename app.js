@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import gamesRouter from "./routes/gamesRouter.js";
 import categoriesRouter from "./routes/categoriesRoute.js";
+import chatBotRouter from "./routers/chatBotRouter.js";
 import errorHandler from "./middlewares/errorHandler.js";
 import notFound from "./middlewares/notFound.js";
 // Setup
@@ -24,6 +25,7 @@ app.get("/", (req, res) => {
 });
 app.use("/videogames", gamesRouter);
 app.use("/categories", categoriesRouter);
+app.use("/chat", chatBotRouter);
 // Middleware 404
 app.use(notFound);
 // Middleware 500
