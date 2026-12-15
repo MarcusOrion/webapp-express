@@ -16,7 +16,7 @@ export async function askAI(messages) {
     ),
   ];
   // Conversione dei messaggi del front-end (partenza da 1 per saltare il saluto iniziale)
-  for (let i = 1; i < messages.lenght; i++) {
+  for (let i = 1; i < messages.length; i++) {
     if (messages[i].isBot) {
       chatMessages.push(new AIMessage(messages[i].text)); // nel caso sia un messaggio del bot
     } else {
