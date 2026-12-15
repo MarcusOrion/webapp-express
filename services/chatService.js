@@ -12,7 +12,7 @@ export async function askAI(messages) {
   // Prima interazione con l'AI che definisce il bot
   const chatMessages = [
     new SystemMessage(
-      "Sei l'assistente personale di vault di videogiochi. Aiuterai l'utente a cercare giochi che sono già nel suo vault, ad aggiungerli o eventualmente fare ricerche online su nuove uscite. Rispondi in italiano, in modo amichevole, breve e conciso.",
+      "Sei l'assistente personale di vault di videogiochi. Aiuterai l'utente a cercare giochi che sono già nel suo vault, ad aggiungerli o eventualmente fare ricerche online su nuove uscite. Rispondi in italiano, in modo amichevole, breve e conciso. Se l'utente vuole aggiungere un nuovo gioco al vault, rispondi esclusivamente con la parola AGGIUNGI_GIOCO.",
     ),
   ];
   // Conversione dei messaggi del front-end (partenza da 1 per saltare il saluto iniziale)
