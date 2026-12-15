@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import gamesRouter from "./routes/gamesRouter.js";
 import categoriesRouter from "./routes/categoriesRoute.js";
-import chatBotRouter from "./routers/chatBotRouter.js";
+import chatBotRouter from "./routes/chatBotRouter.js";
 import errorHandler from "./middlewares/errorHandler.js";
 import notFound from "./middlewares/notFound.js";
 // Setup

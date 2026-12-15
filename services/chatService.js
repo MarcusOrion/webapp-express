@@ -20,7 +20,7 @@ export async function askAI(messages) {
     if (messages[i].isBot) {
       chatMessages.push(new AIMessage(messages[i].text)); // nel caso sia un messaggio del bot
     } else {
-      chatMessages.push(new HumanMessage(message[i].text)); // nel caso sia un messaggio dell'utente
+      chatMessages.push(new HumanMessage(messages[i].text)); // nel caso sia un messaggio dell'utente
     }
   }
   const response = await model.invoke(chatMessages);

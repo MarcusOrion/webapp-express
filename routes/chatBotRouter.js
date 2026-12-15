@@ -1,5 +1,5 @@
 import express from "express";
-import { askAI } from "../services/chatService";
+import { askAI } from "../services/chatService.js";
 
 const router = express.Router();
 
